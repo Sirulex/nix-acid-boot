@@ -46,15 +46,16 @@ logo.box = Math.Int(min_dim * 0.26);
 @logoPicker@
 
 logo.src = Image(logo.file);
-# Fit inside the box preserving aspect: a custom logo needn't be square.
+# Fit generated artwork by height so the glow padding doesn't shrink it.
+# A user-supplied image still fits inside the box at its original aspect ratio.
 logo.sw = logo.src.GetWidth();
 logo.sh = logo.src.GetHeight();
-if (logo.sw >= logo.sh) {
-  logo.w = logo.box;
-  logo.h = Math.Int(logo.box * logo.sh / logo.sw);
-} else {
+if (@logoFitByHeight@ || logo.sw < logo.sh) {
   logo.h = logo.box;
   logo.w = Math.Int(logo.box * logo.sw / logo.sh);
+} else {
+  logo.w = logo.box;
+  logo.h = Math.Int(logo.box * logo.sh / logo.sw);
 }
 logo.image = logo.src.Scale(logo.w, logo.h);
 logo.sprite = Sprite(logo.image);
