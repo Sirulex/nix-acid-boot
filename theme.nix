@@ -117,7 +117,9 @@ let
     rsvg-convert -w ${toString size} -h ${toString size} \
       ${svgSource.file} -o base.png
     ${recolor size}
-    magick duo.png \( +clone -blur 0x${blurFor size} \) -compose screen -composite \
+    # Give the glow room on both sides of the full-width snowflake.
+    magick duo.png -compose Copy -bordercolor none -border "${toString (size / 16)}x0" \
+      \( +clone -blur 0x${blurFor size} \) -compose screen -composite \
       glow.png
     magick glow.png ${markerFor size} $out/logo-${toString size}.png
   '';
@@ -315,6 +317,7 @@ rec {
       textWidth = toString textWidth;
       logEnabled = if showLog then "1" else "0";
       animEnabled = if animations then "1" else "0";
+      logoFitByHeight = if logoFile == null then "1" else "0";
 
       # Ladder lookup, generated so nix stays the single source of truth
       # for the size list. Plain if/else chain: no number->string
